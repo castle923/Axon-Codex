@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="44" height="44" viewBox="0 0 44 44" fill="none">
+<defs><linearGradient id="halo" x1="6" x2="36" y1="3" y2="39" gradientUnits="userSpaceOnUse"><stop stop-color="#91deff"/><stop offset=".43" stop-color="#b4b4ff"/><stop offset="1" stop-color="#af77ff"/></linearGradient></defs>
+<g stroke="url(#halo)" stroke-width="2.6">
+<path d="M7.8 22C2 5.3 11.9-.5 22 9C32.1-.5 42 5.3 36.2 22C42 38.7 32.1 44.5 22 35C11.9 44.5 2 38.7 7.8 22Z" transform="rotate(45 22 22)"/>
+<ellipse cx="22" cy="22" rx="8.7" ry="20" transform="rotate(45 22 22)"/><ellipse cx="22" cy="22" rx="8.7" ry="20" transform="rotate(-45 22 22)"/></g>
+<path d="M22 15Q23 21 29 22Q23 23 22 29Q21 23 15 22Q21 21 22 15" fill="#e8e1ff"/></svg>

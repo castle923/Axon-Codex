@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="dark">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data: file:; media-src 'self' file:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'">
+  <title>AXON · 은하 보기 · 실행 시연</title>
+  <style>
+    * { box-sizing: border-box }
+    :root {
+      color-scheme: dark;
+      --mint: #84e6df;
+      --lavender: #b7b3ff;
+      --line: #a4bfe429;
+      --gap: clamp(12px, 2vh, 22px);
+      font: 14px/1.45 "Pretendard Variable", "Malgun Gothic", system-ui, sans-serif;
+      color: #eef4ff;
+      background: #060b16;
+    }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      min-height: 100svh;
+      padding: max(var(--gap), env(safe-area-inset-top)) clamp(12px, 3vw, 48px) max(var(--gap), env(safe-area-inset-bottom));
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      place-items: center;
+      background:
+        radial-gradient(75% 80% at 12% 0, #19394d5c, transparent 80%),
+        radial-gradient(65% 70% at 94% 88%, #31265d4d, transparent 85%);
+    }
+    main {
+      width: min(100%, 1440px);
+      width: min(100%, 1440px, max(540px, calc((100svh - 200px - 5 * var(--gap)) * 1.6)));
+      min-width: 0;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--gap);
+    }
+    header, .brand, .mode { display: flex; align-items: center }
+    header { justify-content: space-between; gap: 8px; min-height: 35px; padding: 0 2px }
+    .brand { gap: 10px }
+    .brand svg { flex: none; width: 30px; height: 30px }
+    .brand b { font: 650 16px/1.2 "Segoe UI", system-ui, sans-serif; letter-spacing: .16em }
+    h1 {
+      margin: 0 0 0 5px;
+      padding-left: 16px;
+      border-left: 1px solid #bac9fe4a;
+      font-size: 16px;
+      line-height: 1.15;
+      letter-spacing: -.035em;
+      font-weight: 600;
+    }
+    .mode { gap: 8px; color: #b1c1db; font-size: 12px; font-weight: 500 }
+    .mode::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--mint);
+      box-shadow: 0 0 10px #57dedb75;
+    }
+    video {
+      display: block;
+      width: 100%;
+      aspect-ratio: 8/5;
+      object-fit: contain;
+      border-radius: clamp(9px, 1.2vw, 18px);
+      background: #020613;
+      outline: 1px solid #afc6fc36;
+      box-shadow: 0 22px 70px #0005;
+    }
+    video:fullscreen { border-radius: 0; outline: none }
+    nav { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px }
+    button {
+      font: inherit;
+      font-size: 13px;
+      font-weight: 550;
+      line-height: 1.35;
+      color: #becce3;
+      min-height: 44px;
+      padding: 9px 6px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: clamp(6px, 1vw, 14px);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: #a9c1ff06;
+      cursor: pointer;
+      white-space: nowrap;
+      touch-action: manipulation;
+      transition: color .16s, border-color .16s, background-color .16s;
+    }
+    button time {
+      font: 500 11px/1 Consolas, ui-monospace, monospace;
+      font-variant-numeric: tabular-nums;
+      color: #93a4bf;
+    }
+    button:hover { color: #f2f8ff; background-color: #aec8ff12; border-color: #a4bce34d }
+    button[aria-current="step"] {
+      color: #f2faff;
+      border-color: #86d7e46e;
+      background: linear-gradient(110deg, #45cbc21a, #8979eb1f);
+      box-shadow: inset 0 1px #b0e6ff10;
+    }
+    button[aria-current="step"] time { color: var(--mint) }
+    button:focus-visible, video:focus-visible { outline: 2px solid var(--lavender); outline-offset: 3px }
+    dl {
+      margin: 0 2px;
+      padding: 3px 0;
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 7px 18px;
+      color: #c4cee3;
+      line-height: 1.65;
+      word-break: keep-all;
+      overflow-wrap: anywhere;
+    }
+    dt { color: var(--mint); font: 600 12px/23px "Segoe UI", system-ui, sans-serif }
+    dt:last-of-type { color: var(--lavender) }
+    dd { margin: 0 }
+    dd:first-of-type { color: #f0f6ff }
+    @media (max-width: 520px) {
+      dl { grid-template-columns: 1fr; gap: 2px; font-size: 13px }
+      dd:first-of-type { margin-bottom: 6px }
+    }
+    @media (max-aspect-ratio: 1/1), (max-width: 620px) {
+      main { width: 100% }
+      nav { grid-template-columns: repeat(2, minmax(0, 1fr)) }
+      .brand { gap: 7px }
+      .brand b { font-size: 14px }
+      .brand svg { width: 26px; height: 26px }
+      h1 { padding-left: 10px; margin-left: 2px; font-size: 14px }
+      .mode { font-size: 11px; gap: 6px }
+    }
+    @media (min-width: 1060px) and (min-height: 595px) and (min-aspect-ratio: 3/2) {
+      :root { --panel: clamp(292px, 25vw, 364px) }
+      main {
+        grid-template-columns: minmax(0, 1fr) var(--panel);
+        grid-template-rows: auto auto 1fr;
+        column-gap: 26px;
+        row-gap: 20px;
+        width: min(100%, 1830px, calc((100svh - 108px) * 1.6 + var(--panel) + 26px));
+      }
+      header { grid-column: 1 / -1 }
+      video { grid-row: 2 / span 2; align-self: center }
+      nav { grid-column: 2; grid-template-columns: repeat(2, minmax(0,1fr)) }
+      button { flex-direction: column; gap: 9px; align-items: flex-start; padding: 14px 18px; font-size: 14px }
+      dl {
+        grid-column: 2;
+        grid-template-columns: 1fr;
+        align-content: start;
+        margin: 0;
+        padding: 19px 3px 0;
+        border-top: 1px solid var(--line);
+        gap: 5px;
+        font-size: clamp(14px, 1.12vw, 16px);
+        line-height: 1.7;
+      }
+      dd:first-of-type { margin-bottom: 12px }
+    }
+    @media (orientation: landscape) and (max-height: 530px) {
+      :root { --gap: 7px }
+      body { padding-inline: 10px }
+      main { width: min(100%, max(340px, calc((100svh - 91px) * 1.6))) }
+      header { min-height: 24px }
+      .brand svg { width: 22px; height: 22px }
+      h1, .brand b { font-size: 13px }
+      nav { gap: 5px; grid-template-columns: repeat(4, minmax(0, 1fr)) }
+      button { min-height: 34px; font-size: 12px; padding: 5px 3px }
+      button time { display: none }
+    }
+    @media (prefers-reduced-motion: reduce) { button { transition: none } }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <div class="brand">
+        <svg viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <circle cx="16" cy="16" r="3.3" fill="#daffff"/>
+          <ellipse cx="16" cy="16" rx="15.2" ry="6.3" transform="rotate(-38 16 16)" stroke="#84e6df" stroke-width="1.6"/>
+          <ellipse cx="16" cy="16" rx="15.2" ry="6.3" transform="rotate(38 16 16)" stroke="#b7b3ff" stroke-width="1.6"/>
+          <circle cx="26.4" cy="8.2" r="2.5" fill="#84e6df"/>
+        </svg>
+        <b>AXON</b>
+        <h1>은하 보기</h1>
+      </div>
+      <span class="mode">실행 시연</span>
+    </header>
+    <video id="demo" src="galaxy.mp4" poster="galaxy.jpg" width="1440" autoplay muted loop playsinline controls preload="auto" aria-label="AXON 은하 보기 실행 시연"></video>
+    <nav aria-label="시연 장면으로 이동">
+      <button type="button" data-start="0" aria-current="step"><time datetime="PT0S">00:00</time>은하 보기</button>
+      <button type="button" data-start="3.35" data-at="1.88"><time datetime="PT3.35S">00:03</time>질문 입력</button>
+      <button type="button" data-start="5.2" data-at="4.67"><time datetime="PT5.2S">00:05</time>답변 생성</button>
+      <button type="button" data-start="9" data-at="8.65"><time datetime="PT9S">00:09</time>답변 확인</button>
+    </nav>
+    <dl aria-label="시연 대화 원문">
+      <dt>질문</dt>
+      <dd>디지털 트윈 시연 준비 순서를 짧은 세 문장으로 알려줘.</dd>
+      <dt>Codex</dt>
+      <dd>먼저 시연 목표와 대상 설비를 정하고 필요한 데이터를 준비하세요. 실제 설비와 디지털 모델을 연결한 뒤 데이터가 정상적으로 반영되는지 확인하세요. 시연 시나리오를 리허설하고 예상 질문과 장애 대응 방안을 준비하세요.</dd>
+    </dl>
+  </main>
+  <script>
+    const demo = document.getElementById('demo')
+    const steps = [...document.querySelectorAll('[data-start]')]
+    let selected = steps[0]
+    function sync() {
+      const active = demo.currentTime >= 15.30 ? steps[0] :
+        steps.filter(step => Number(step.dataset.at ?? step.dataset.start) <= demo.currentTime).pop() || steps[0]
+      if (selected === active) return
+      selected.removeAttribute('aria-current')
+      active.setAttribute('aria-current', 'step')
+      selected = active
+    }
+    for (const step of steps) {
+      step.addEventListener('click', () => {
+        demo.currentTime = Number(step.dataset.start)
+        sync()
+        demo.play().catch(() => { /* Native controls remain available if playback is blocked. */ })
+      })
+    }
+    for (const event of ['timeupdate', 'seeked', 'loadedmetadata', 'play']) demo.addEventListener(event, sync)
+    sync()
+  </script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+node_modules/
+.env
+.env.*
+!.env.example
+.codex/
+.local/
+*.pem
+*.key
+*.log
+check-preview.jpg
+.DS_Store
+

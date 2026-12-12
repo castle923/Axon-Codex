@@ -1,0 +1,152 @@
+.ax-live {
+  --axl-key: #85ebf7;
+  --axl-line: rgba(134, 209, 243, .21);
+  --axl-text: #e1f0fb;
+  display: grid;
+  min-width: 0;
+  gap: 14px;
+  color: var(--axl-text);
+  overflow-wrap: anywhere;
+  line-height: 1.6;
+  container-type: inline-size;
+}
+.ax-live [hidden] { display: none !important }
+.ax-live :is(p, small) { margin: 0 }
+.ax-live > *, .ax-live .axl-line > *, .ax-live .axl-pair > * { min-width: 0 }
+.ax-live .axl-line {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.ax-live .axl-line :is(select, button) { width: auto; flex: none }
+.ax-live .axl-line small { color: #94b3cc; font-size: 12px; flex: 0 1 auto }
+.ax-live .axl-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px }
+.ax-live .axl-pair > button:has(+ button[hidden]) { grid-column: 1 / -1 }
+.ax-live .axl-field, .ax-live .axl-image { display: grid; gap: 7px }
+.ax-live .axl-field textarea { resize: vertical; height: auto; line-height: 1.6 }
+.ax-live .axl-check {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  padding: 10px 12px;
+  border: 1px solid var(--axl-line);
+  border-radius: 8px;
+  background: #76deff08;
+  color: #bfdbeb;
+  font-size: 13px;
+  letter-spacing: -.01em;
+  cursor: pointer;
+  word-break: keep-all;
+}
+.ax-live .axl-check:has(input:checked) { border-color: #65edce70; color: #a8f8df; background: #65edce0d }
+.ax-live .axl-check input[type=checkbox] {
+  appearance: auto;
+  width: 15px;
+  height: 15px;
+  padding: 0;
+  min-height: 0;
+  flex: none;
+  margin: 3px 0 0;
+  accent-color: #61e1c5;
+  cursor: pointer;
+}
+.ax-live .axl-state {
+  display: inline-flex;
+  flex: auto;
+  gap: 8px;
+  align-items: center;
+  color: #a5bbcc;
+  font-size: 13px;
+  font-weight: 600;
+}
+.ax-live .axl-state::before {
+  content: "";
+  flex: none;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+  box-shadow: 0 0 0 4px #94b3cc13;
+  margin-left: 4px;
+}
+.ax-live .axl-state.axl-active, .ax-live .axl-message.axl-error { color: #ff9daa }
+.ax-live .axl-active::before { box-shadow: 0 0 10px #ff264c, 0 0 0 4px #ff627b25 }
+.ax-live .axl-monitor, .ax-live .axl-output {
+  display: grid;
+  gap: 10px;
+  padding: 14px;
+  border-radius: 10px;
+  border: 1px solid var(--axl-line);
+  background: linear-gradient(120deg, #172d4275, #0c162688);
+}
+.ax-live .axl-monitor video { width: 100%; max-height: 190px; object-fit: contain; background: #030815 }
+.ax-live .axl-output,
+.ax-live .axl-zoom { white-space: normal; font-size: 14px; line-height: 1.72; color: var(--axl-text) }
+.ax-live [data-live=reply], .ax-live [data-live=summary], .ax-live [data-live=explanation] { white-space: pre-wrap }
+.ax-live .axl-interim, .ax-live .axl-message { color: var(--axl-key); font-size: 13px }
+.ax-live .axl-interim { border-left: 2px solid var(--axl-key); padding-left: 10px }
+.ax-live .axl-output > strong { font-size: 13px; color: var(--axl-key) }
+.ax-live .axl-image .axl-line small { flex: 1 }
+.ax-live .axl-image .axl-line button { font-size: 12px; padding: 4px 8px; min-height: 30px }
+.ax-live .axl-preview {
+  display: grid;
+  position: relative;
+  width: 100%;
+  border: 1px solid var(--axl-line);
+  border-radius: 9px;
+  padding: 0;
+  background: #040913;
+  overflow: hidden;
+  cursor: zoom-in;
+}
+.ax-live .axl-preview span {
+  position: absolute;
+  right: 7px;
+  bottom: 6px;
+  padding: 4px 9px;
+  background: #020913df;
+  color: var(--axl-text);
+  border-radius: 5px;
+  font-size: 12px;
+}
+.ax-live canvas { display: block; position: static; width: 100%; height: auto; max-height: 38vh; object-fit: contain }
+.ax-live .axl-zoom {
+  position: fixed;
+  margin: auto;
+  width: min(94vw, 1480px);
+  max-width: 94vw;
+  max-height: 94dvh;
+  padding: clamp(12px, 2vw, 24px);
+  overflow: auto;
+  border-radius: 14px;
+  border: 1px solid #80daee57;
+  background: #091522;
+  box-shadow: 0 20px 80px #0009;
+}
+.ax-live .axl-zoom::backdrop { background: #010611df }
+.ax-live .axl-zoom[open], .ax-live .axl-marks { display: grid; gap: 12px }
+.ax-live .axl-marks:empty, .ax-live [data-live=explanation]:empty { display: none }
+.ax-live .axl-zoom canvas { max-height: 72dvh }
+.ax-live .axl-zoom .axl-marks { grid-template-columns: repeat(auto-fit, minmax(min(270px, 100%), 1fr)) }
+.ax-live .axl-marks button {
+  display: block;
+  width: 100%;
+  text-align: left;
+  padding: 10px;
+  font: inherit;
+  font-size: 13px;
+  border: 1px solid var(--axl-line);
+  border-radius: 7px;
+  white-space: normal;
+  color: #d2e3ef;
+  background: #0a1929;
+  cursor: pointer;
+}
+.ax-live .axl-marks b { display: block; color: #75f7dd; font-size: 13px }
+.ax-live .axl-marks button:is(:hover, [aria-pressed=true]) { background: #103739; border-color: #67ffe7a6 }
+@container (max-width: 310px) {
+  .ax-live .axl-line .axl-state { flex-basis: 100% }
+  .ax-live .axl-pair { grid-template-columns: 1fr }
+}

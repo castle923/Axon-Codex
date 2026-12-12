@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#070912">
+  <title>AXON · Codex Pro</title>
+  <link rel="icon" href="brand.svg">
+  <link rel="stylesheet" href="fonts/kr.css">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="desk.css">
+  <link rel="stylesheet" href="live.css">
+  <link rel="stylesheet" href="connections.css">
+  <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+<main id="stage" class="home">
+  <button id="sidebarShade" aria-label="메뉴 닫기"></button>
+  <aside id="sidebar" aria-label="메인 메뉴">
+    <div class="brand">
+      <img src="brand.svg" alt="" width="34" height="34">
+      <b>AXON</b>
+      <button class="ib" id="sideClose" data-icon="panel-left" title="메뉴 접기"></button>
+    </div>
+    <nav id="nav0" aria-label="개인 공간">
+      <button id="homeLink" aria-current="page" title="대시보드" aria-label="대시보드"><i data-icon="layout-grid"></i><span>대시보드</span></button>
+    </nav>
+    <h2 class="sidebar-title">작업 도구</h2>
+    <nav id="nav1" aria-label="작업 도구"></nav>
+    <div class="side-end">
+      <button data-open="systems" aria-label="연결 관리" title="연결 관리"><i data-icon="plug-2"></i><span>연결 관리</span><i id="sideLamp"></i></button>
+      <button data-open="guide" aria-label="사용법" title="사용법"><i data-icon="circle-question-mark"></i><span>사용법</span></button>
+    </div>
+  </aside>
+  <section id="desk" aria-label="AXON">
+    <canvas id="universe" aria-hidden="true"></canvas>
+    <header id="header">
+      <div class="identity">
+        <button class="ib" id="sideOpen" aria-controls="sidebar" data-icon="panel-left" title="메뉴 펼치기"></button>
+        <img src="mark.svg" alt="" width="38" height="38">
+        <b>AXON</b>
+        <button id="plan" title="Codex 연결 관리" data-open="systems"><span class="status-pin"></span><span id="planName">확인 중</span><i data-icon="chevron-down"></i></button>
+      </div>
+      <button id="beacon" data-open="systems"><span class="led"></span><span id="state">STANDING BY</span><span id="wave" aria-hidden="true"></span></button>
+      <div class="tools">
+        <time id="clock"></time>
+        <button class="ib" id="systemToggle" data-open="systems" data-icon="activity" title="연결 관리"></button>
+        <button class="ib" id="pause" data-icon="pause" title="애니메이션 일시 정지"></button>
+        <button class="ib" id="compact" data-icon="picture-in-picture-2" title="모서리 모드 (C)"></button>
+        <button class="ib" id="expand" data-icon="maximize" title="전체 화면 (F)"></button>
+        <button id="view" title="은하 보기" aria-label="은하 보기"><i data-icon="orbit"></i><span>은하 보기</span></button>
+      </div>
+    </header>
+    <div id="homeBody">
+      <div id="canopy"><canvas id="aura" aria-hidden="true"></canvas></div>
+      <h1>무엇을 <em>도와드릴까요?</em></h1>
+      <div class="main-input">
+        <div id="homeDock">
+          <div class="dock">
+            <div class="modes">
+              <button data-open="meeting"><i data-icon="audio-lines"></i>회의 모드</button>
+              <button data-open="study"><i data-icon="book-open"></i>학습 모드</button>
+              <button data-open="chat"><i data-icon="messages-square"></i>대화</button>
+            </div>
+            <form id="compose" autocomplete="off">
+              <button type="button" id="launcher" class="dash-only" data-icon="plus" aria-controls="palette" aria-expanded="false" title="도구 선택"></button>
+              <input id="prompt" maxlength="12000" aria-label="Axon 명령 입력" role="combobox" aria-controls="palette" aria-expanded="false" placeholder="Axon에게 무엇이든 물어보세요" spellcheck="false">
+              <kbd>/</kbd>
+              <button type="button" id="mic" title="음성 입력 · 브라우저 음성 인식 사용" data-icon="mic"></button>
+              <button type="submit" id="go" title="보내기" data-icon="arrow-up"></button>
+              <div id="palette" role="listbox" aria-label="도구 선택" hidden></div>
+            </form>
+          </div>
+        </div>
+        <div id="quick">
+          <button data-open="meeting"><i data-icon="audio-waveform"></i><strong>회의 모드</strong><small>실시간 전사와 회의록</small><i data-icon="arrow-up-right"></i></button>
+          <button data-open="study"><i data-icon="book-open-text"></i><strong>학습 모드</strong><small>화면 분석과 주석</small><i data-icon="arrow-up-right"></i></button>
+          <button data-open="inbox"><i data-icon="file-pen-line"></i><strong>초안 작성</strong><small>이메일과 LinkedIn</small><i data-icon="arrow-up-right"></i></button>
+        </div>
+        <div class="tips">
+          <button id="toolHint"><kbd>/</kbd> 도구 검색</button><i></i>
+          <button id="miniHint"><kbd>C</kbd> 모서리 모드</button><i></i>
+          <button id="playPreview"><span data-icon="circle-play"></span> 릴스 보기</button>
+        </div>
+      </div>
+    </div>
+    <nav id="nodes" aria-label="Axon 모듈"></nav>
+    <aside id="systems">
+      <button class="sys-head" data-open="systems" title="연결 정보 자세히 보기"><span><i data-icon="activity"></i> SYSTEMS</span><small id="tally"></small></button>
+      <div id="sysList"></div>
+    </aside>
+    <div id="spaceDock"></div>
+    <footer>
+      <button id="show"><i data-icon="play"></i> 릴스 보기</button>
+      <button data-open="guide" id="help"><i data-icon="command"></i> 사용법</button>
+    </footer>
+  </section>
+</main>
+<section id="cinema" hidden aria-label="릴스 연출">
+  <div>It’s 3am<br>But you have<br>Codex Pro</div>
+  <button id="endShow" title="릴스 닫기" data-icon="x"></button>
+  <div class="meter"></div>
+</section>
+<dialog id="drawer" aria-labelledby="panelTitle">
+  <header><i id="drawerIcon"></i><div><small id="eyebrow"></small><h2 id="panelTitle"></h2></div>
+    <button type="button" id="close" title="패널 닫기 (Esc)" class="ib" data-icon="x"></button>
+  </header>
+  <div class="scroll"><div id="panel"></div></div>
+</dialog>
+<div id="toast" role="status" hidden></div>
+<script type="module" src="app.js"></script>
+</body>
+</html>
